@@ -4,7 +4,6 @@ default_config:
 # Load frontend themes from the themes folder
 frontend:
   themes: !include_dir_merge_named themes
-
 automation: !include automations.yaml
 script: !include scripts.yaml
 scene: !include scenes.yaml
@@ -117,12 +116,12 @@ evohome:
   username: !secret evohome_username
   password: !secret evohome_password
 
-panel_custom:
-  - name: Supervisor
-    url_path: hassio/system
-    sidebar_title: Supervisor
-    sidebar_icon: mdi:home-assistant
-    module_url: /local/panel-redirect.js
+# panel_custom:
+#   - name: Supervisor
+#     url_path: hassio/system
+#     sidebar_title: Supervisor
+#     sidebar_icon: mdi:home-assistant
+#     module_url: /local/panel-redirect.js
 
 input_select:
   trandelion:

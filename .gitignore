@@ -15,7 +15,11 @@ known_devices.yaml
 custom_components/hacs
 custom_components/ingress
 custom_components/auth_oidc
+custom_components/uix
 google_assistant_integ.yaml
 SERVICE_ACCOUNT.json
 matrix
 .cache/
+themes
+ui_lovelace_minimalist
+www

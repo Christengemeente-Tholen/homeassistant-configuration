@@ -2,18 +2,19 @@
 
 from __future__ import annotations
 
-from ics_2000.exceptions import InvalidAuthException
-from ics_2000.hub import Hub
-
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_IP_ADDRESS, CONF_PASSWORD, CONF_USERNAME, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryError
 
+from ics_2000.exceptions import InvalidAuthException
+from ics_2000.hub import Hub
+
 from .const import CONF_HOME_ID, DOMAIN
 from .coordinator import ICS200Coordinator
 
-_PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.SWITCH]
+_PLATFORMS: list[Platform] = [Platform.LIGHT,
+                              Platform.SWITCH, Platform.COVER, Platform.SCENE]
 
 type HubConfigEntry = ConfigEntry[ICS200Coordinator]
 
@@ -33,7 +34,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: HubConfigEntry) -> bool:
         raise ConfigEntryError(
             translation_domain=DOMAIN, translation_key="home_id_not_set"
         )
-    await hass.async_add_executor_job(hub.get_devices)
+    await hass.async_add_executor_job(hub.get_devices_and_scenes)
     entry.runtime_data = ICS200Coordinator(hass, entry, hub)
 
     await hass.config_entries.async_forward_entry_setups(entry, _PLATFORMS)
